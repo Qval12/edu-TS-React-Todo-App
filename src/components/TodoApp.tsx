@@ -1,3 +1,4 @@
+import './TodoApp.css'
 import { useState, useEffect } from 'react';
 import { type TodoItem, type FilterType } from '../types';
 import { TodoForm } from '../TodoForm';
@@ -43,41 +44,44 @@ const TodoApp = () => {
     })
 
     return (
-        
-        <div>
-            <h1>Todo App</h1>
+        <div className="todo-container">
+            <h1 className="todo-title">Todo App</h1>
+
             <TodoForm onAdd={addTodo} />
 
-            <div style={{ margin: '12px 0'}}>
-                <button
+            <div className="filter-group">
+            <button
+                className={`filter-btn ${filter === 'all' ? 'active' : ''}`}
                 onClick={() => setFilter('all')}
-                style={{ fontWeight: filter === 'all' ? 'bold' : 'normal'}}>
-                    Все
-                </button>
-                <button
+            >
+                Все ({todos.length})
+            </button>
+            <button
+                className={`filter-btn ${filter === 'active' ? 'active' : ''}`}
                 onClick={() => setFilter('active')}
-                style={{ fontWeight: filter === 'active' ? 'bold' : 'normal'}}>
-                    Активные
-                </button>
-                <button
+            >
+                Активные
+            </button>
+            <button
+                className={`filter-btn ${filter === 'completed' ? 'active' : ''}`}
                 onClick={() => setFilter('completed')}
-                style={{ fontWeight: filter === 'completed' ? 'bold' : 'normal'}}>
-                    Выполненные
-                </button>
-                
-                <ul>
-                    {filteredTodos.map((todo) => (
-                        <TodoRow
-                            key={todo.id}
-                            todo={todo}
-                            onToggle={toggleComplete}
-                            onRemove={removeTodo}
-                        />
-                    ))}
-                </ul>
+            >
+                Выполненные
+            </button>
             </div>
-        </div>
-    );
+
+            <ul className="todo-list">
+            {filteredTodos.map((todo) => (
+                <TodoRow
+                key={todo.id}
+                todo={todo}
+                onToggle={toggleComplete}
+                onRemove={removeTodo}
+                />
+            ))}
+    </ul>
+  </div>
+);
 };
 
 export default TodoApp;
